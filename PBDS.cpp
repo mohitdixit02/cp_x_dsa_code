@@ -15,6 +15,6 @@ int main(){
     x.insert(5);
     x.insert(16);
     cout<<*x.find_by_order(3)<<endl; // returns iterator to element at index 2 (0 based & sorted) => 5
-    cout<<x.order_of_key(6)<<endl;  // elements strictly smaller than 5 => 3
+    cout<<x.order_of_key(5)<<endl;  // elements strictly smaller than 5 => 3
     return 0;
 }
