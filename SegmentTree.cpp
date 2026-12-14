@@ -13,7 +13,7 @@ class SegmentTree{
                 isLazy[i] = true;
                 lazyVal[i] = val;
             }
-            a[i] = lazyVal[i];
+            a[i] = val;
         }
         // propagate lazy value
         void propagateVal(int i, int l, int r){
@@ -21,7 +21,7 @@ class SegmentTree{
             isLazy[i] = false;
             int m = l + (r - l)/2;
             applyLazyVal(2*i + 1, l, m, lazyVal[i]);
-            applyLazyVal(2*i + 1, m + 1, r, lazyVal[i]);
+            applyLazyVal(2*i + 2, m + 1, r, lazyVal[i]);
         }
         // l, r for building segments, i for storing in segment tree
         void buildArray(vector <int> &arr, int l, int r, int i){
@@ -49,7 +49,6 @@ class SegmentTree{
         void updateVal(int x, int y, int val, int i, int l, int r){
             if(x <= l && r <= y){
                 applyLazyVal(i, l, r, val);
-                a[i] = val;
                 return;
             }
             if(y < l || x > r) return;
@@ -170,3 +169,27 @@ class SegmentTree{
             updateVal(i, val, 0, 0, n - 1);
         }
 };
+
+
+
+
+// Lazy Range Update - Addition
+void applyLazyVal(int i, int l, int r, long long val){
+    if(l != r){ // Not a leaf node
+        isLazy[i] = true;
+        lazyVal[i] += val;
+    }
+    
+    // for a sum tree, it shifts the sum by (r - l + 1) * val
+    a[i] += (long long)(r - l + 1)*val;
+}
+
+// propagate lazy value
+void propagateVal(int i, int l, int r){
+    if(!isLazy[i]) return;
+    isLazy[i] = false;
+    int m = l + (r - l)/2;
+    applyLazyVal(2*i + 1, l, m, lazyVal[i]);
+    applyLazyVal(2*i + 2, m + 1, r, lazyVal[i]);
+    lazyVal[i] = 0; // req for add not for assign
+}
