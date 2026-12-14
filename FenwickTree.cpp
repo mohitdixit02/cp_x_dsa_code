@@ -5,35 +5,33 @@ using namespace std;
 
 class FenwickTree{
     private:
-        vector <int> a; int n;
-        int solveQuery(int i){
-            int ans = 0;
+        vector<long long> a; int n;
+        long long solveQuery(int i) {
+            long long ans = 0;
             while(i > 0){
                 ans += a[i];
                 i -= (i & -i);
             }
             return ans;
-        };
-        void updateTree(int i, int val){
+        }
+        void updateTree(int i, long long val) {
             while(i <= n){
                 a[i] += val;
                 i += (i & -i);
             }
         }
     public:
-        FenwickTree(int x){
-            n = x;
-            a.assign(x + 1, 0);
-        }
-        int query(int l, int r){
+        FenwickTree(int x) : n(x), a(x + 1, 0) {}
+        long long query(int l, int r) {
             return solveQuery(r + 1) - solveQuery(l);
         }
-        void build(vector <int> &arr){
+        void build(vector <long long> &arr){
             int n = arr.size();
             for(int i = 0; i < n; i++) updateTree(i + 1, arr[i]);
         }
-        void update(int i, int val, vector<int> &arr){
-            updateTree(i + 1, val - arr[i]);
+        void update(int i, long long val, vector<long long> &arr){
+            long long delta = val - arr[i]
+            updateTree(i + 1, delta);
         }
 };
 
